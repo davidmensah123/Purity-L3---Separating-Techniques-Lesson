@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemistry: Separation Techniques</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-action {
+            background-color: #0ea5e9;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.2s;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-action:hover {
+            background-color: #0284c7;
+            transform: translateY(-2px);
+        }
+
+        .input-cloze {
+            border-bottom: 2px solid #bae6fd;
+            background: transparent;
+            outline: none;
+            text-align: center;
+            width: 130px;
+            font-weight: 700;
+            color: #0369a1;
+        }
+
+        .marker {
+            font-weight: 800;
+            margin-left: 8px;
+            font-size: 1.2rem;
+        }
+
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .drop-zone {
+            min-height: 50px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 0.75rem;
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            background: #f1f5f9;
+        }
+
+        .drag-item {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            margin: 0.25rem;
+            cursor: grab;
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        @keyframes steam {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-30px) scale(1.5); opacity: 0; }
+        }
+        .steam-particle { animation: steam 2s infinite ease-out; }
+
+        @keyframes drip-down {
+            0% { transform: translate(0,0); opacity: 1; }
+            80% { transform: translate(45px, 25px); opacity: 1; }
+            100% { transform: translate(45px, 50px); opacity: 0; }
+        }
+        .condensed-drop { animation: drip-down 2s infinite linear; }
+
+        .fraction-bar {
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .fraction-bar:hover {
+            filter: brightness(1.2);
+            transform: translateX(5px);
+        }
+
+        .label-text { font-size: 4px; font-weight: bold; fill: #64748b; }
+        .label-line { stroke: #cbd5e1; stroke-width: 0.5; }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-sky-900 mb-4 tracking-tighter uppercase">Separation Techniques</h1>
+            <div class="flex flex-wrap justify-center gap-4 text-sm font-bold uppercase tracking-widest text-sky-600">
+                <span>Filtration</span> • <span>Evaporation</span> • <span>Distillation</span> • <span>Crude Oil</span>
+            </div>
+        </header>
+
+        <!-- Learning Objectives -->
+        <div class="card border-l-8 border-sky-600 bg-sky-50">
+            <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">🎯 Learning Objectives</h2>
+            <ul class="list-disc list-inside space-y-2 text-slate-700">
+                <li>Explain how Filtration, Evaporation, and Distillation work.</li>
+                <li>Describe the practical applications of these techniques.</li>
+                <li>Analyse the fractional distillation of crude oil.</li>
+            </ul>
+        </div>
+
+        <!-- Section 1: Filtration -->
+        <section class="card">
+            <h2 class="text-3xl font-bold text-sky-900 mb-6">1. Filtration</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                <div class="space-y-4">
+                    <p><strong>Filtration</strong> is used to separate an <strong>insoluble solid</strong> from a liquid.</p>
+                    <div class="bg-slate-50 p-6 rounded-2xl border space-y-3 text-sm">
+                        <p>🔹 <strong>Residue:</strong> The solid caught in the filter paper.</p>
+                        <p>🔹 <strong>Filtrate:</strong> The liquid that passes through into the flask.</p>
+                    </div>
+                    <div class="p-4 bg-amber-50 rounded-xl border border-amber-100">
+                        <h4 class="font-bold text-amber-800 text-xs mb-2 uppercase">Application: Rock Salt</h4>
+                        <p class="text-xs italic">To separate salt from rock salt: Grind, dissolve in water, then <strong>filter</strong> to remove the sand residue.</p>
+                    </div>
+                </div>
+                <!-- Interactive Filtration Diagram with Labels -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 text-center relative shadow-inner">
+                    <h4 class="text-[10px] font-bold text-slate-400 uppercase mb-4 text-center">Filtration Setup</h4>
+                    <!-- viewBox widened to 200 to fit all labels -->
+                    <svg viewBox="0 0 200 160" class="h-80 mx-auto">
+                        <!-- Funnel -->
+                        <path d="M40 50 L120 50 L95 80 L95 105 L65 105 L65 80 Z" fill="#e2e8f0" stroke="#94a3b8" />
+                        <text x="125" y="65" font-size="5" font-weight="bold" fill="#64748b" text-anchor="start">FUNNEL</text>
+
+                        <!-- Filter Paper -->
+                        <path d="M45 50 Q80 75 115 50" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="2" />
+                        <text x="125" y="52" font-size="5" font-weight="bold" fill="#6366f1" text-anchor="start">FILTER PAPER</text>
+
+                        <!-- Residue -->
+                        <circle cx="75" cy="60" r="2" fill="#475569" /><circle cx="85" cy="62" r="2" fill="#475569" /><circle cx="80" cy="65" r="3" fill="#475569" />
+                        <text x="35" y="62" font-size="5" font-weight="bold" fill="#475569" text-anchor="end">RESIDUE (SOLID)</text>
+
+                        <!-- Conical Flask -->
+                        <path d="M55 105 L55 115 L35 145 L125 145 L105 115 L105 105 Z" fill="none" stroke="#64748b" />
+                        <text x="30" y="130" font-size="5" font-weight="bold" fill="#64748b" text-anchor="end">CONICAL FLASK</text>
+
+                        <!-- Filtrate level -->
+                        <path d="M40 140 L120 140 L125 145 L35 145 Z" fill="#bae6fd" />
+                        <text x="130" y="142" font-size="5" font-weight="bold" fill="#0ea5e9" text-anchor="start">FILTRATE (LIQUID)</text>
+
+                        <!-- Drip -->
+                        <circle cx="80" cy="110" r="2" fill="#0ea5e9">
+                            <animate attributeName="cy" from="110" to="135" dur="1s" repeatCount="indefinite" />
+                        </circle>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Evaporation -->
+        <section class="card border-t-8 border-orange-500">
+            <h2 class="text-3xl font-bold text-orange-900 mb-6">2. Evaporation & Crystallisation</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                <!-- Interactive Evaporation Diagram with Labels -->
+                <div class="bg-slate-900 p-8 rounded-3xl text-center relative overflow-hidden h-80 flex items-center justify-center shadow-2xl">
+                    <svg viewBox="0 0 180 120" class="h-64 mx-auto">
+                        <!-- Basin -->
+                        <path d="M30 60 Q60 85 90 60" fill="#e2e8f0" stroke="#94a3b8" />
+                        <text x="95" y="75" font-size="5" font-weight="bold" fill="#cbd5e1" text-anchor="start">EVAPORATION DISH</text>
+
+                        <!-- Solution -->
+                        <path d="M35 65 Q60 80 85 65 Z" fill="#7dd3fc" />
+                        <text x="25" y="75" font-size="5" font-weight="bold" fill="#7dd3fc" text-anchor="end">SOLUTION</text>
+
+                        <!-- Steam / Evaporation -->
+                        <g>
+                            <circle cx="55" cy="50" r="2" fill="white" class="steam-particle" />
+                            <circle cx="65" cy="45" r="3" fill="white" class="steam-particle" style="animation-delay: 0.5s"/>
+                            <circle cx="60" cy="35" r="2" fill="white" class="steam-particle" style="animation-delay: 1.2s"/>
+                            <text x="25" y="40" font-size="5" font-weight="bold" fill="#fbbf24" text-anchor="end">EVAPORATION</text>
+                        </g>
+
+                        <!-- Heat source (Bunsen Burner) -->
+                        <path d="M50 100 Q60 85 70 100" fill="#f59e0b" />
+                        <rect x="55" y="100" width="10" height="15" fill="#64748b" />
+                        <text x="75" y="110" font-size="5" font-weight="bold" fill="#f59e0b" text-anchor="start">BUNSEN BURNER ( HEAT )</text>
+                    </svg>
+                </div>
+                <div class="space-y-4">
+                    <p><strong>Evaporation</strong> separates a <strong>soluble solid</strong> from a liquid. Unlike boiling, it can happen at any temperature below the boiling point.</p>
+                    <div class="bg-orange-50 p-6 rounded-2xl border border-orange-100">
+                        <h4 class="font-bold text-orange-800 text-sm mb-2">Making Blue Crystals (CuSO<sub>4</sub>)</h4>
+                        <ol class="text-xs space-y-2 list-decimal list-inside text-orange-950">
+                            <li>Add Copper chloride in <strong>excess</strong> to sulphuric acid.</li>
+                            <li>Filter to get pure solution.</li>
+                            <li>Heat in an evaporating basin.</li>
+                            <li>Stop heating when <strong>most</strong> liquid is gone to allow crystals to form.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Simple Distillation -->
+        <section class="card border-t-8 border-indigo-600">
+            <h2 class="text-3xl font-bold text-indigo-900 mb-6">3. Simple Distillation</h2>
+            <p class="text-sm mb-6">Distillation allows us to collect the <strong>liquid solvent</strong>. It involves two stages: <strong>Evaporation</strong> then <strong>Condensation</strong>.</p>
+            
+            <!-- Distillation Simulation -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12 items-center">
+                <div class="bg-slate-50 p-6 rounded-3xl border relative overflow-hidden h-[450px]">
+                    <h4 class="text-[10px] font-bold text-slate-400 uppercase mb-4 text-center">Interactive Distillation Lab</h4>
+                    <svg viewBox="0 0 160 120" class="w-full h-full">
+                        <!-- Labels & Lines -->
+                        <line x1="25" y1="20" x2="35" y2="25" class="label-line"/>
+                        <text x="5" y="20" class="label-text">THERMOMETER</text>
+                        
+                        <line x1="30" y1="65" x2="20" y2="70" class="label-line"/>
+                        <text x="2" y="75" class="label-text">DISTILLATION FLASK</text>
+
+                        <line x1="75" y1="45" x2="85" y2="35" class="label-line"/>
+                        <text x="85" y="30" class="label-text">LIEBIG CONDENSER</text>
+
+                        <line x1="125" y1="90" x2="135" y2="90" class="label-line"/>
+                        <text x="138" y="92" class="label-text">RECEIVING BEAKER</text>
+
+                        <!-- Bunsen Burner -->
+                        <rect x="35" y="100" width="10" height="15" fill="#64748b" />
+                        <path id="distill-flame" d="M40 100 Q40 85 45 100" fill="#f59e0b" opacity="0"/>
+                        <text x="48" y="110" class="label-text" fill="#f59e0b">HEAT</text>
+
+                        <!-- Distillation Flask (Round Bottom) -->
+                        <circle cx="40" cy="80" r="15" fill="none" stroke="#64748b" stroke-width="1"/>
+                        <path d="M40 65 L40 30" stroke="#64748b" stroke-width="1"/>
+                        <path d="M30 85 L50 85 L52 80 L28 80 Z" fill="#7dd3fc" id="distill-solution"/>
+                        
+                        <!-- Bubbles -->
+                        <g id="boiling-bubbles" opacity="0">
+                            <circle cx="35" cy="82" r="1" fill="white"><animate attributeName="cy" from="85" to="78" dur="0.6s" repeatCount="indefinite"/></circle>
+                            <circle cx="45" cy="84" r="1" fill="white"><animate attributeName="cy" from="85" to="78" dur="0.8s" repeatCount="indefinite"/></circle>
+                        </g>
+
+                        <!-- Vapor Path -->
+                        <path id="vapor-trail" d="M40 40 L45 40 L120 85" fill="none" stroke="#e2e8f0" stroke-width="4" opacity="0.3"/>
+                        
+                        <!-- Condenser Jacket -->
+                        <path d="M50 35 L115 75" stroke="#bae6fd" stroke-width="12" opacity="0.4" stroke-linecap="round"/>
+                        <text x="85" y="55" class="label-text" fill="#0369a1">COOLING WATER JACKET</text>
+
+                        <!-- Condensed drops -->
+                        <circle id="distill-drip" cx="55" cy="48" r="1.5" fill="#3b82f6" class="condensed-drop" style="display:none;"/>
+
+                        <!-- Receiving Beaker -->
+                        <path d="M110 100 L110 115 L140 115 L140 100" fill="none" stroke="#64748b" stroke-width="1"/>
+                        <path id="collected-liquid" d="M111 114 L139 114 L139 115 L111 115 Z" fill="#3b82f6"/>
+                        
+                        <!-- Thermometer detail -->
+                        <rect x="39" y="15" width="2" height="40" fill="#94a3b8"/>
+                        <rect x="39" y="45" width="2" height="10" fill="#ef4444"/>
+                    </svg>
+                    
+                    <div class="absolute bottom-4 left-0 w-full flex justify-center gap-4">
+                        <button onclick="startDistillation()" id="btn-start-distill" class="btn-action py-1 px-4 text-xs">Heat Solution</button>
+                        <button onclick="resetDistillation()" class="btn-action py-1 px-4 text-xs bg-slate-500">Reset Lab</button>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <h4 class="font-bold text-indigo-900 uppercase tracking-widest text-sm">How it works:</h4>
+                    <ul class="text-sm space-y-3">
+                        <li class="flex gap-2">🟢 <span class="font-bold">Evaporation:</span> The solution is heated. The substance with the lower boiling point evaporates first.</li>
+                        <li class="flex gap-2">🔵 <span class="font-bold">Condensation:</span> The vapor passes through the Liebig condenser where cold water cools it back into a liquid.</li>
+                        <li class="flex gap-2">💧 <span class="font-bold">Collection:</span> The pure liquid (distillate) is collected in the receiving beaker.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-indigo-50 p-6 rounded-3xl mb-8">
+                <h4 class="text-center font-bold text-indigo-800 text-sm uppercase mb-4">Task: Order the Distillation Process</h4>
+                <p class="text-center text-[10px] text-slate-500 mb-4">Drag the steps into the correct sequence (1-7)</p>
+                
+                <div id="drag-container" class="flex flex-wrap justify-center mb-4">
+                    <div class="drag-item" draggable="true" id="step-5">Solvent particles leave the solution</div>
+                    <div class="drag-item" draggable="true" id="step-1">A solution is heated</div>
+                    <div class="drag-item" draggable="true" id="step-7">The solvent drips into the beaker</div>
+                    <div class="drag-item" draggable="true" id="step-6">Solvent particles enter the condenser</div>
+                    <div class="drag-item" draggable="true" id="step-2">The solvent condenses</div>
+                    <div class="drag-item" draggable="true" id="step-4">The solvent particles cool down</div>
+                    <div class="drag-item" draggable="true" id="step-3">The solvent runs down the condenser</div>
+                </div>
+
+                <div id="drop-container" class="grid grid-cols-1 gap-2 max-w-md mx-auto">
+                    <!-- Drop zones created by JS -->
+                </div>
+
+                <div class="text-center mt-6">
+                    <button onclick="checkOrder()" class="btn-action bg-indigo-600">Verify Sequence</button>
+                    <p id="order-fb" class="mt-4 font-bold text-indigo-700 h-6"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Fractional Distillation -->
+        <section class="card">
+            <h2 class="text-3xl font-bold text-sky-900 mb-6">4. Crude Oil & Fractional Distillation</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="space-y-4">
+                    <p class="text-sm">Separates complex mixtures like crude oil based on <strong>boiling points</strong> and <strong>chain length</strong>.</p>
+                    <div class="bg-slate-900 p-6 rounded-2xl text-white text-xs border border-slate-700">
+                        <p class="mb-4 text-sky-400 font-bold uppercase tracking-widest">The Rule:</p>
+                        <ul class="space-y-2">
+                            <li>🔥 <strong>Low B.P / Short Chains:</strong> Vaporise first, collect at the top.</li>
+                            <li>🧊 <strong>High B.P / Long Chains:</strong> Vaporise last, collect at the bottom.</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Interactive Fraction Column -->
+                <div class="bg-slate-100 p-6 rounded-3xl border flex gap-4">
+                    <svg viewBox="0 0 100 200" class="h-80">
+                        <!-- Column -->
+                        <rect x="30" y="10" width="40" height="180" rx="5" fill="#cbd5e1" stroke="#94a3b8" />
+                        <!-- Fractions -->
+                        <rect onclick="showFraction('Refinery Gas', 'Fuel for heating and cooking')" class="fraction-bar" x="35" y="20" width="30" height="15" fill="#ef4444" rx="2" />
+                        <rect onclick="showFraction('Petrol', 'Fuel for cars')" class="fraction-bar" x="35" y="40" width="30" height="15" fill="#f97316" rx="2" />
+                        <rect onclick="showFraction('Kerosene', 'Jet engine fuel')" class="fraction-bar" x="35" y="60" width="30" height="15" fill="#facc15" rx="2" />
+                        <rect onclick="showFraction('Diesel', 'Fuel for trucks and trains')" class="fraction-bar" x="35" y="80" width="30" height="15" fill="#a855f7" rx="2" />
+                        <rect onclick="showFraction('Fuel Oil', 'Fuel for ships and power stations')" class="fraction-bar" x="35" y="100" width="30" height="15" fill="#3b82f6" rx="2" />
+                        <rect onclick="showFraction('Bitumen', 'Surfacing roads and roofs')" class="fraction-bar" x="35" y="120" width="30" height="15" fill="#475569" rx="2" />
+                        
+                        <text x="50" y="185" text-anchor="middle" font-size="6" font-weight="bold">Heat In (1000°C)</text>
+                    </svg>
+                    <div id="fraction-info" class="flex-1 flex flex-col justify-center bg-white p-4 rounded-xl border shadow-sm">
+                        <p class="text-xs text-slate-400 uppercase font-bold mb-1">Click a fraction</p>
+                        <h4 id="f-title" class="font-bold text-sky-900">...</h4>
+                        <p id="f-desc" class="text-xs text-slate-600">...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Plenary -->
+        <section class="card bg-sky-900 text-white text-center">
+            <h2 class="text-4xl font-extrabold mb-10 text-sky-300 uppercase tracking-tighter">Final Knowledge Check</h2>
+            <div class="bg-white/10 p-8 rounded-3xl border border-white/10 text-left leading-relaxed text-sm md:text-base">
+                Filtration separates an 1. <input type="text" id="p1" class="input-cloze text-white" placeholder="???"> solid from a liquid. 
+                The solid left behind is the 2. <input type="text" id="p2" class="input-cloze text-white" placeholder="???"> and the 
+                collected liquid is the 3. <input type="text" id="p3" class="input-cloze text-white" placeholder="???">.
+                <br><br>
+                Simple distillation is used to separate 4. <input type="text" id="p4" class="input-cloze text-white" placeholder="???"> 
+                liquids. The liquid vaporises and then turns back to a 5. <input type="text" id="p5" class="input-cloze text-white" placeholder="???"> 
+                in a Liebig 6. <input type="text" id="p6" class="input-cloze text-white" placeholder="???">.
+                <br><br>
+                Fractional distillation separates molecules based on their 7. <input type="text" id="p7" class="input-cloze text-white" placeholder="???"> 
+                point and chain 8. <input type="text" id="p8" class="input-cloze text-white" placeholder="???">.
+            </div>
+            
+            <!-- Word Bank -->
+            <div class="mt-8 flex flex-wrap justify-center gap-2">
+                <span class="bg-sky-800 px-3 py-1 rounded-full text-[10px] border border-sky-700">residue</span>
+                <span class="bg-sky-800 px-3 py-1 rounded-full text-[10px] border border-sky-700">miscible</span>
+                <span class="bg-sky-800 px-3 py-1 rounded-full text-[10px] border border-sky-700">insoluble</span>
+                <span class="bg-sky-800 px-3 py-1 rounded-full text-[10px] border border-sky-700">length</span>
+                <span class="bg-sky-800 px-3 py-1 rounded-full text-[10px] border border-sky-700">boiling</span>
+                <span class="bg-sky-800 px-3 py-1 rounded-full text-[10px] border border-sky-700">filtrate</span>
+                <span class="bg-sky-800 px-3 py-1 rounded-full text-[10px] border border-sky-700">condenser</span>
+                <span class="bg-sky-800 px-3 py-1 rounded-full text-[10px] border border-sky-700">liquid</span>
+            </div>
+
+            <div class="mt-12">
+                <button onclick="checkPlenary()" class="btn-action bg-white text-sky-900 hover:bg-sky-50 px-12 text-lg">Mark Plenary</button>
+                <div id="plenary-result" class="mt-6 text-2xl font-bold text-sky-300 h-10"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="py-12 bg-slate-100 text-center text-slate-400 text-xs uppercase tracking-widest border-t border-slate-200">
+        <p>© 2026 Chemistry Mastery Series • Separation Module</p>
+    </footer>
+
+    <script>
+        // Setup Ordering Task
+        const dropContainer = document.getElementById('drop-container');
+        for (let i = 1; i <= 7; i++) {
+            const row = document.createElement('div');
+            row.className = 'flex items-center gap-3';
+            row.innerHTML = `
+                <span class="font-bold text-indigo-400 text-sm w-4">${i}</span>
+                <div class="drop-zone w-full flex flex-wrap" data-index="${i}"></div>
+            `;
+            dropContainer.appendChild(row);
+        }
+
+        // Drag & Drop Logic
+        let draggedItem = null;
+        document.querySelectorAll('.drag-item').forEach(item => {
+            item.ondragstart = (e) => { draggedItem = item; };
+        });
+
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            zone.ondragover = (e) => e.preventDefault();
+            zone.ondrop = (e) => {
+                if (zone.children.length === 0) {
+                    zone.appendChild(draggedItem);
+                }
+            };
+        });
+
+        function checkOrder() {
+            const correctOrder = ['step-1', 'step-5', 'step-6', 'step-4', 'step-2', 'step-3', 'step-7'];
+            let score = 0;
+            document.querySelectorAll('.drop-zone').forEach((zone, i) => {
+                if (zone.firstChild?.id === correctOrder[i]) {
+                    zone.style.borderColor = "#10b981";
+                    score++;
+                } else {
+                    zone.style.borderColor = "#ef4444";
+                }
+            });
+            document.getElementById('order-fb').innerText = score === 7 ? "✓ Perfect Order!" : `Keep trying! ${score}/7 correct.`;
+        }
+
+        function showFraction(title, desc) {
+            document.getElementById('f-title').innerText = title;
+            document.getElementById('f-desc').innerText = desc;
+        }
+
+        function checkPlenary() {
+            const answers = ['insoluble', 'residue', 'filtrate', 'miscible', 'liquid', 'condenser', 'boiling', 'length'];
+            let score = 0;
+            for(let i=1; i<=8; i++) {
+                const input = document.getElementById('p' + i);
+                if (input.value.trim().toLowerCase() === answers[i-1]) {
+                    input.style.color = "#4ade80";
+                    score++;
+                } else {
+                    input.style.color = "#f87171";
+                }
+            }
+            document.getElementById('plenary-result').innerText = `Final Score: ${score}/8`;
+        }
+
+        // Distillation Simulation Functions
+        let distillInterval;
+        function startDistillation() {
+            const btn = document.getElementById('btn-start-distill');
+            const flame = document.getElementById('distill-flame');
+            const bubbles = document.getElementById('boiling-bubbles');
+            const drip = document.getElementById('distill-drip');
+            const collected = document.getElementById('collected-liquid');
+            
+            btn.disabled = true;
+            flame.style.opacity = "1";
+            
+            setTimeout(() => {
+                bubbles.style.opacity = "1";
+                drip.style.display = "block";
+                
+                let height = 0;
+                distillInterval = setInterval(() => {
+                    height += 0.2;
+                    if(height < 15) {
+                        collected.setAttribute('d', `M111 ${114-height} L139 ${114-height} L139 115 L111 115 Z`);
+                    } else {
+                        clearInterval(distillInterval);
+                        resetDistillation();
+                    }
+                }, 100);
+            }, 1000);
+        }
+
+        function resetDistillation() {
+            clearInterval(distillInterval);
+            document.getElementById('btn-start-distill').disabled = false;
+            document.getElementById('distill-flame').style.opacity = "0";
+            document.getElementById('boiling-bubbles').style.opacity = "0";
+            document.getElementById('distill-drip').style.display = "none";
+            document.getElementById('collected-liquid').setAttribute('d', `M111 114 L139 114 L139 115 L111 115 Z`);
+        }
+    </script>
+</body>
+</html>
